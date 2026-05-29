@@ -1,1 +1,91 @@
+<html>
+    <head>
+        <!-- 人間の見た目 --><!-- css -->
+        <style>
+            /* アニメーション用のスタイル */
+            #mainBox {
+                background-color: yellow;
+                padding: 10px;
+                transition: transform 0.5s, background-color 0.5s;
+            }
 
+            /* 揺れるアニメーション */
+            @keyframes shake {
+                0%   { transform: translateX(0); }
+                25%  { transform: translateX(-15px); }
+                50%  { transform: translateX(15px); }
+                75%  { transform: translateX(-15px); }
+                100% { transform: translateX(0); }
+            }
+            .shake {
+                animation: shake 0.5s ease-in-out;
+            }
+
+            /* ボタンのデザインを決める */
+            #tinko {
+                font-size: 20px;
+                padding: 10px 24px;
+                margin: 16px 0;
+                background-color: #2196F3;
+                color: black;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+            #tinko:hover {
+                background-color: #1769aa;
+            }
+        </style>
+    </head>
+    <!-- 人間の骨 -->
+    <body>
+        <!-- 動かすボタン -->
+        <button id="tinko" onclick="doAnimation()">動かす！</button>
+
+        <!-- Divエリア -->
+        <div id="mainBox">
+            <h1 style="color: blue;">Welcome to my website</h1>
+            <p style="font-size: 56px;">This is a sample HTML file.</p>
+            <ul>
+                <li>Item 1</li>
+                <li>Item 2</li>
+                <li>Item 3</li>
+            </ul>
+            <h1>Thank you for visiting!</h1>
+        </div>
+        <!-- グレーゾーン -->
+        <ul style="background-color: lightgray;">
+            <li>Contact us</li>
+            <li>About us</li>
+            <li>Privacy policy</li>
+            <!-- これコメント -->
+            <h2>Follow us on social media</h2>
+            <li>Facebook</li>
+            <ul>
+                <li>Like us on Facebook</li>
+                <li>Share our page</li>
+            </ul>
+        </ul>
+
+        <!-- JavaScript -->
+        <script>
+            // ボタンを押すたびに切り替わる色のリスト
+            const colors = ["yellow", "lightgreen", "lightpink", "lightblue", "orange"];
+            let colorIndex = 0;
+
+            function doAnimation() {
+                const box = document.getElementById("mainBox");
+
+                // 1. 揺れるアニメーションを再生
+                box.classList.remove("shake");
+                // 一度クラスを外して再付与することで、連続クリックでも再生される
+                void box.offsetWidth; // リフローを強制してアニメをリセット
+                box.classList.add("shake");
+
+                // 2. 背景色を順番に切り替える
+                colorIndex = (colorIndex + 1) % colors.length;
+                box.style.backgroundColor = colors[colorIndex];
+            }
+        </script>
+    </body>
+</html>
